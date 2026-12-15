@@ -39,6 +39,9 @@ export default function RegisterPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [errors, setErrors] = useState<Partial<FormData>>({});
 
+  const [apiError, setApiError] = useState("");
+  const [successMessage, setSuccessMessage] = useState("");
+
   const [form, setForm] = useState<FormData>({
     firstName: "",
     lastName: "",
@@ -85,15 +88,45 @@ export default function RegisterPage() {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!validate()) return;
-    setIsLoading(true);
-    await new Promise((res) => setTimeout(res, 1800));
+  
+const handleSubmit = async (e: React.FormEvent) => {
+  e.preventDefault();
+
+  setApiError("");
+  setSuccessMessage("");
+
+  if (!validate()) return;
+
+  setIsLoading(true);
+
+  try {
+    const response = await fetch("/api/auth/register", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        ...form,
+        role,
+      }),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      setApiError(data.message || "Registration failed.");
+      return;
+    }
+
+    setSuccessMessage(data.message);
+
+  } catch {
+    setApiError("Something went wrong. Please try again.");
+  } finally {
     setIsLoading(false);
-    console.log({ ...form, role });
-    // TODO: call your registration API here
-  };
+  }
+};
+
 
   const inputClass = (field: keyof FormData) =>
     `w-full pl-10 pr-4 py-2.5 rounded-xl border bg-gray-50 text-sm text-gray-900 placeholder-gray-400 outline-none transition ${
@@ -302,6 +335,20 @@ export default function RegisterPage() {
               {errors.confirmPassword && <p className="text-xs text-red-500">{errors.confirmPassword}</p>}
             </div>
           </div>
+          
+
+{apiError && (
+  <div className="bg-red-50 border border-red-200 text-red-600 p-3 rounded-xl text-sm">
+    {apiError}
+  </div>
+)}
+
+{successMessage && (
+  <div className="bg-green-50 border border-green-200 text-green-600 p-3 rounded-xl text-sm">
+    {successMessage}
+  </div>
+)}
+
 
           {/* Submit */}
           <button

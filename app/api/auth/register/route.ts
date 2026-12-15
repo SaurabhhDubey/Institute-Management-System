@@ -3,7 +3,6 @@ import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 
 import prisma from "@/lib/prisma";
-import { createAdminClient } from "@/lib/supabase/admin";
 
 export async function POST(request: NextRequest) {
   let authUserId: string | null = null;
@@ -104,6 +103,25 @@ export async function POST(request: NextRequest) {
         );
       }
     }
+    
+    const normalizedEmail = email.trim().toLowerCase();
+
+const existingUser = await prisma.user.findUnique({
+  where: {
+    email: normalizedEmail,
+  },
+});
+
+if (existingUser) {
+  return NextResponse.json(
+    {
+      success: false,
+      message: "Email is already registered.",
+    },
+    { status: 409 }
+  );
+} 
+    
 
     // 4. Create Supabase Auth account
     const supabase = createClient(
@@ -120,7 +138,7 @@ export async function POST(request: NextRequest) {
 
     const { data: authData, error: authError } =
       await supabase.auth.signUp({
-        email: email.trim(),
+        email: normalizedEmail,
         password,
       });
 
@@ -131,12 +149,18 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    if (!authData.user) {
-      return NextResponse.json(
-        { success: false, message: "Unable to create account." },
-        { status: 400 }
-      );
-    }
+    if (
+  !authData.user ||
+  !authData.user.identities?.length
+) {
+  return NextResponse.json(
+    {
+      success: false,
+      message: "Unable to register with this email.",
+    },
+    { status: 400 }
+  );
+}
 
     authUserId = authData.user.id;
 
@@ -145,7 +169,7 @@ export async function POST(request: NextRequest) {
       await tx.user.create({
         data: {
           id: authUserId!,
-          email: email.trim(),
+          email: normalizedEmail,
           firstName: firstName.trim(),
           lastName: lastName.trim(),
           phone: phone.trim(),
@@ -185,22 +209,6 @@ export async function POST(request: NextRequest) {
     );
   } catch (error) {
     console.error("Registration error:", error);
-
-    // 7. Clean up Auth account if Prisma profile creation failed
-    if (authUserId) {
-      try {
-        const admin = createAdminClient();
-        const { error: deleteError } =
-          await admin.auth.admin.deleteUser(authUserId);
-
-        if (deleteError) {
-          console.error("Auth cleanup failed:", deleteError);
-        }
-      } catch (cleanupError) {
-        console.error("Auth cleanup failed:", cleanupError);
-      }
-    }
-
     return NextResponse.json(
       {
         success: false,

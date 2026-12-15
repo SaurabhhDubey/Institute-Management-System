@@ -1,5 +1,5 @@
 "use client";
-
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Eye, EyeOff, ArrowRight, GraduationCap } from "lucide-react";
 
@@ -12,6 +12,8 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
+  
+  const router = useRouter();
 
   const roles: { value: Role; label: string }[] = [
     { value: "admin", label: "Admin" },
@@ -19,21 +21,64 @@ export default function LoginPage() {
     { value: "student", label: "Student" },
   ];
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setError("");
+ 
+const handleSubmit = async (e: React.FormEvent) => {
+  e.preventDefault();
 
-    if (!email || !password) {
-      setError("Please fill in all fields.");
+  setError("");
+
+  if (!email.trim() || !password) {
+    setError("Please enter your email and password.");
+    return;
+  }
+
+  setIsLoading(true);
+
+  try {
+    const response = await fetch("/api/auth/login", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        email,
+        password,
+        role,
+      }),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      setError(data.message || "Login failed.");
       return;
     }
 
-    setIsLoading(true);
-    // TODO: Replace with real auth logic
-    await new Promise((res) => setTimeout(res, 1500));
+    // Redirect according to verified database role
+    switch (data.user.role) {
+      case "ADMIN":
+        router.replace("/admin/dashboard");
+        break;
+
+      case "TEACHER":
+        router.replace("/teacher/dashboard");
+        break;
+
+      case "STUDENT":
+        router.replace("/student/dashboard");
+        break;
+
+      default:
+        setError("Invalid user role.");
+    }
+
+  } catch {
+    setError("Something went wrong. Please try again.");
+  } finally {
     setIsLoading(false);
-    console.log({ role, email, password });
-  };
+  }
+};
+
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-800 via-violet-700 to-orange-600 relative overflow-hidden px-4 py-10">

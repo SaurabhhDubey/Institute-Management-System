@@ -8,11 +8,11 @@ export default function UnauthorizedPage() {
 
       <ShieldAlert size={64} className="text-red-500" />
 
-      <h1 className="text-5xl font-bold mt-6">
+      <h1 className="text-5xl font-bold mt-6 text-gray-900">
         403
       </h1>
 
-      <h2 className="text-2xl font-semibold mt-2">
+      <h2 className="text-2xl font-semibold mt-2 text-gray-600">
         Access Denied
       </h2>
 

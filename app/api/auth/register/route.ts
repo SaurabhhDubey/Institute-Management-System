@@ -187,12 +187,13 @@ if (existingUser) {
         });
       } else {
         await tx.teacher.create({
-          data: {
-            userId: authUserId!,
-            employeeId: employeeId.trim(),
-            department: department.trim(),
-          },
-        });
+  data: {
+    userId: authUserId!,
+    employeeId: employeeId.trim(),
+    department: department.trim(),
+    status: "PENDING",
+  },
+});
       }
     });
 

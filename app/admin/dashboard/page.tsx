@@ -1,7 +1,7 @@
 
 import { requireRole } from "@/lib/auth";
 import { getAdminDashboardStats } from "@/lib/services/admin.service";
-
+import Link from "next/link";
 import LogoutButton from "@/components/LogoutButton";
 import StatsCard from "@/components/admin/StatsCard";
 
@@ -76,6 +76,15 @@ export default async function AdminDashboard() {
 />
 
       </div>
+
+      <div className="mt-8">
+  <Link
+    href="/admin/teachers"
+    className="inline-flex items-center rounded-lg bg-blue-600 px-5 py-3 font-medium text-white hover:bg-blue-700"
+  >
+    Manage Teachers
+  </Link>
+</div>
 
       {/* Admin Information */}
       <div className="mt-8 rounded-xl border bg-white p-6 text-gray-500">

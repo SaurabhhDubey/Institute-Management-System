@@ -57,10 +57,13 @@ export async function POST(request: NextRequest) {
 
     // 5. Find user in Prisma database
     const user = await prisma.user.findUnique({
-      where: {
-        id: data.user.id,
-      },
-    });
+  where: {
+    id: data.user.id,
+  },
+  include: {
+    teacher: true,
+  },
+});
 
     if (!user) {
       await supabase.auth.signOut({ scope: "local" });
@@ -87,18 +90,42 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Temporary restriction until teacher approval is implemented
-    if (user.role === "TEACHER") {
-      await supabase.auth.signOut({ scope: "local" });
+   
+if (user.role === "TEACHER") {
 
-      return NextResponse.json(
-        {
-          success: false,
-          message: "Teacher access is not enabled yet.",
-        },
-        { status: 403 }
-      );
-    }
+  if (!user.teacher) {
+    await supabase.auth.signOut({ scope: "local" });
+
+    return NextResponse.json(
+      {
+        success: false,
+        message: "Teacher profile not found.",
+      },
+      { status: 403 }
+    );
+  }
+
+  if (user.teacher.status !== "APPROVED") {
+
+    await supabase.auth.signOut({ scope: "local" });
+
+    const message =
+      user.teacher.status === "PENDING"
+        ? "Your account is awaiting admin approval."
+        : user.teacher.status === "REJECTED"
+          ? "Your application has been rejected. Please contact the administrator."
+          : "Teacher access denied.";
+
+    return NextResponse.json(
+      {
+        success: false,
+        message,
+      },
+      { status: 403 }
+    );
+  }
+}
+
 
     // 7. Return successful response
     return NextResponse.json(

@@ -66,7 +66,7 @@ export default async function TeacherDashboard() {
           </p>
         </div>
 
-        <LogoutButton />
+        
 
       </div>
 

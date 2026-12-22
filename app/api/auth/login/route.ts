@@ -62,6 +62,7 @@ export async function POST(request: NextRequest) {
   },
   include: {
     teacher: true,
+    student: true,
   },
 });
 
@@ -125,6 +126,41 @@ if (user.role === "TEACHER") {
     );
   }
 }
+
+
+if (user.role === "STUDENT") {
+
+  if (!user.student) {
+    await supabase.auth.signOut({ scope: "local" });
+
+    return NextResponse.json(
+      {
+        success: false,
+        message: "Student profile not found.",
+      },
+      { status: 403 }
+    );
+  }
+
+  if (user.student.status !== "APPROVED") {
+
+    await supabase.auth.signOut({ scope: "local" });
+
+    const message =
+      user.student.status === "PENDING"
+        ? "Your enrollment is awaiting admin verification."
+        : "Student access denied. Please contact the administrator.";
+
+    return NextResponse.json(
+      {
+        success: false,
+        message,
+      },
+      { status: 403 }
+    );
+  }
+}
+
 
 
     // 7. Return successful response

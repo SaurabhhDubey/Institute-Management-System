@@ -34,12 +34,16 @@ model User {
 }
 
 model Student {
-  id         String         @id @default(cuid())
-  userId     String         @unique
-  rollNumber String         @unique
-  class      String
-  status     ApprovalStatus @default(PENDING)
-  approvedAt DateTime?
+  id            String         @id @default(cuid())
+  userId        String         @unique
+  rollNumber    String         @unique
+  class         String
+  status        ApprovalStatus @default(PENDING)
+  approvedAt    DateTime?
+  attendance    Attendance[]
+  results       Result[]
+  classId       String?
+  assignedClass Class?         @relation(fields: [classId], references: [id], onDelete: SetNull)
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
@@ -52,6 +56,91 @@ model Teacher {
 
   status     ApprovalStatus @default(PENDING)
   approvedAt DateTime?
+  attendance Attendance[]
+  subjects   Subject[]
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Class {
+  id        String    @id @default(cuid())
+  name      String    @unique
+  subjects  Subject[]
+  students  Student[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Subject {
+  id         String       @id @default(cuid())
+  name       String
+  code       String
+  classId    String
+  teacherId  String?
+  createdAt  DateTime     @default(now())
+  updatedAt  DateTime     @updatedAt
+  attendance Attendance[]
+  exams      Exam[]
+
+  class   Class    @relation(fields: [classId], references: [id], onDelete: Restrict)
+  teacher Teacher? @relation(fields: [teacherId], references: [id], onDelete: SetNull)
+
+  @@unique([classId, code])
+  @@index([teacherId])
+}
+
+enum AttendanceStatus {
+  PRESENT
+  ABSENT
+  LATE
+}
+
+model Attendance {
+  id        String           @id @default(cuid())
+  studentId String
+  subjectId String
+  teacherId String
+  date      DateTime         @db.Date
+  status    AttendanceStatus
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+
+  student Student @relation(fields: [studentId], references: [id], onDelete: Restrict)
+  subject Subject @relation(fields: [subjectId], references: [id], onDelete: Restrict)
+  teacher Teacher @relation(fields: [teacherId], references: [id], onDelete: Restrict)
+
+  @@unique([studentId, subjectId, date])
+  @@index([subjectId, date])
+  @@index([teacherId])
+}
+
+model Exam {
+  id           String   @id @default(cuid())
+  name         String
+  subjectId    String
+  examDate     DateTime @db.Date
+  totalMarks   Int
+  passingMarks Int
+  isPublished  Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  subject Subject  @relation(fields: [subjectId], references: [id], onDelete: Restrict)
+  results Result[]
+
+  @@unique([subjectId, name, examDate])
+}
+
+model Result {
+  id            String   @id @default(cuid())
+  examId        String
+  studentId     String
+  marksObtained Int
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  exam    Exam    @relation(fields: [examId], references: [id], onDelete: Restrict)
+  student Student @relation(fields: [studentId], references: [id], onDelete: Restrict)
+
+  @@unique([examId, studentId])
 }

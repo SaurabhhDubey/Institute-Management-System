@@ -30,11 +30,11 @@ export default async function AdminDashboard() {
           </h1>
 
           <p className="mt-2 text-gray-500">
-            Institute Management System - Admin Panel
+            St Marrys - Admin Panel
           </p>
         </div>
 
-        <LogoutButton />
+        
 
       </div>
 
@@ -82,14 +82,27 @@ export default async function AdminDashboard() {
 
       </div>
 
-      <div className="mt-8">
+    
+<div className="mt-8 flex flex-wrap gap-4">
+
   <Link
     href="/admin/teachers"
-    className="inline-flex items-center rounded-lg bg-blue-600 px-5 py-3 font-medium text-white hover:bg-blue-700"
+    className="rounded-lg bg-blue-600 px-5 py-3
+    font-medium text-white hover:bg-blue-700"
   >
     Manage Teachers
   </Link>
+
+  <Link
+    href="/admin/students"
+    className="rounded-lg bg-indigo-600 px-5 py-3
+    font-medium text-white hover:bg-indigo-700"
+  >
+    Manage Students
+  </Link>
+
 </div>
+
 
       {/* Admin Information */}
       <div className="mt-8 rounded-xl border bg-white p-6 text-gray-500">

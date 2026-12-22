@@ -1,76 +1,106 @@
-import { requireRole } from "@/lib/auth";
-import LogoutButton from "@/components/LogoutButton";
+
+import Link from "next/link";
+import {
+  getStudentAcademics,
+} from "@/lib/services/student-academic.service";
 
 export default async function StudentDashboard() {
-  const user = await requireRole("STUDENT");
+  const {
+    user,
+    student,
+    subjects,
+    assignedClass,
+    stats,
+  } = await getStudentAcademics();
+
+  const cards = [
+    {
+      title: "Total Subjects",
+      value: subjects.length,
+    },
+    {
+      title: "Attendance Records",
+      value: stats.total,
+    },
+    {
+      title: "Present / Late",
+      value: stats.present + stats.late,
+    },
+    {
+      title: "Attendance",
+      value: stats.percentage === null
+        ? "N/A"
+        : `${stats.percentage}%`,
+    },
+  ];
 
   return (
-    <div className="min-h-screen bg-gray-50 p-8">
+    <div className="p-8 text-gray-900">
 
-      {/* Welcome Section */}
-      <div className="mb-8 flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold text-gray-900">
-            Welcome, {user.firstName}!
-          </h1>
+      <h1 className="text-3xl font-bold">
+        Welcome, {user.firstName}!
+      </h1>
 
-          <p className="text-gray-500 mt-2">
-            Welcome to your student dashboard.
-          </p>
-        </div>
+      <p className="mb-8 mt-2 text-gray-500">
+        Your academic dashboard
+      </p>
 
-        <LogoutButton />
+      <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+
+        {cards.map((card) => (
+          <div
+            key={card.title}
+            className="rounded-xl border bg-white p-6 shadow-sm"
+          >
+            <p className="text-sm text-gray-500">
+              {card.title}
+            </p>
+
+            <h2 className="mt-3 text-3xl font-bold">
+              {card.value}
+            </h2>
+          </div>
+        ))}
+
       </div>
 
-      {/* Student Profile */}
-      <div className="bg-white rounded-xl shadow-sm border p-6">
+      <div className="mt-8 rounded-xl border bg-white p-6">
 
-        <h2 className="text-xl font-semibold mb-6 text-black">
-          Student Information
+        <h2 className="mb-4 text-xl font-semibold">
+          Student Profile
         </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-
-          <div>
-            <p className="text-sm text-gray-500">Full Name</p>
-            <p className="font-medium text-black">
-              {user.firstName} {user.lastName}
-            </p>
-          </div>
-
-          <div>
-            <p className="text-sm text-gray-500">Email</p>
-            <p className="font-medium text-black">{user.email}</p>
-          </div>
-
-          <div>
-            <p className="text-sm text-gray-500">Phone Number</p>
-            <p className="font-medium text-black">
-              {user.phone ?? "Not provided"}
-            </p>
-          </div>
-
-          <div>
-            <p className="text-sm text-gray-500">Role</p>
-            <p className="font-medium text-black">{user.role}</p>
-          </div>
-
-          <div>
-            <p className="text-sm text-gray-500">Roll Number</p>
-            <p className="font-medium text-black">
-              {user.student?.rollNumber ?? "Not assigned"}
-            </p>
-          </div>
-
-          <div>
-            <p className="text-sm text-gray-500">Class</p>
-            <p className="font-medium text-black">
-              {user.student?.class ?? "Not assigned"}
-            </p>
-          </div>
-
+        <div className="grid gap-4 md:grid-cols-2">
+          <p>Name: {user.firstName} {user.lastName}</p>
+          <p>Email: {user.email}</p>
+          <p>Roll Number: {student.rollNumber}</p>
+          <p>Phone: {user.phone ?? "Not provided"}</p>
+          <p>
+            Class: {assignedClass?.name ?? "Not assigned"}
+          </p>
+          <p>Status: {student.status}</p>
         </div>
+
       </div>
+
+      <div className="mt-8 flex flex-wrap gap-4">
+
+        <Link
+          href="/student/attendance"
+          className="rounded-lg bg-blue-600 px-5 py-3 text-white"
+        >
+          View Attendance
+        </Link>
+
+        <Link
+          href="/student/results"
+          className="rounded-lg bg-green-600 px-5 py-3 text-white"
+        >
+          View Results
+        </Link>
+
+      </div>
+
     </div>
   );
 }

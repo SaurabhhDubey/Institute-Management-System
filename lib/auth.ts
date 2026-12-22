@@ -45,27 +45,30 @@ export async function requireAuth() {
 }
 
 
+
 export async function requireRole(allowedRole: Role) {
 
   const user = await requireAuth();
 
-  // Check whether the user has the required role
   if (user.role !== allowedRole) {
     redirect("/unauthorized");
   }
 
-  // Additional authorization for teachers
-  if (user.role === "TEACHER") {
+  if (
+    user.role === "TEACHER" &&
+    user.teacher?.status !== "APPROVED"
+  ) {
+    redirect("/unauthorized");
+  }
 
-    if (
-      !user.teacher ||
-      user.teacher.status !== "APPROVED"
-    ) {
-      redirect("/unauthorized");
-    }
-
+  if (
+    user.role === "STUDENT" &&
+    user.student?.status !== "APPROVED"
+  ) {
+    redirect("/unauthorized");
   }
 
   return user;
 }
+
 

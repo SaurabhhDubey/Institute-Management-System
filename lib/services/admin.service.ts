@@ -5,6 +5,7 @@ import prisma from "@/lib/prisma";
 import { requireRole } from "@/lib/auth";
 
 export async function getAdminDashboardStats() {
+
   await requireRole("ADMIN");
 
   const [
@@ -13,32 +14,31 @@ export async function getAdminDashboardStats() {
     totalTeachers,
     totalAdmins,
     pendingTeachers,
+    pendingStudents,
   ] = await Promise.all([
+
     prisma.user.count(),
 
     prisma.user.count({
-      where: {
-        role: "STUDENT",
-      },
+      where: { role: "STUDENT" },
     }),
 
     prisma.user.count({
-      where: {
-        role: "TEACHER",
-      },
+      where: { role: "TEACHER" },
     }),
 
     prisma.user.count({
-      where: {
-        role: "ADMIN",
-      },
+      where: { role: "ADMIN" },
     }),
 
     prisma.teacher.count({
-      where: {
-        status: "PENDING",
-      },
+      where: { status: "PENDING" },
     }),
+
+    prisma.student.count({
+      where: { status: "PENDING" },
+    }),
+
   ]);
 
   return {
@@ -47,5 +47,6 @@ export async function getAdminDashboardStats() {
     totalTeachers,
     totalAdmins,
     pendingTeachers,
+    pendingStudents,
   };
 }

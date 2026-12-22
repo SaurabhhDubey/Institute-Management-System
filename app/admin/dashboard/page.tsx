@@ -39,8 +39,7 @@ export default async function AdminDashboard() {
       </div>
 
       {/* Statistics Cards */}
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
         <StatsCard
           title="Total Users"
           value={stats.totalUsers}
@@ -73,6 +72,12 @@ export default async function AdminDashboard() {
   value={stats.pendingTeachers}
   icon={Clock}
   color="bg-yellow-100 text-yellow-600"
+/>
+<StatsCard
+  title="Pending Students"
+  value={stats.pendingStudents}
+  icon={Clock}
+  color="text-orange-600"
 />
 
       </div>

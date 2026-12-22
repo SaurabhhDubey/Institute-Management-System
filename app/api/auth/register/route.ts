@@ -183,6 +183,7 @@ if (existingUser) {
             userId: authUserId!,
             rollNumber: rollNumber.trim(),
             class: studentClass.trim(),
+            status : "PENDING",
           },
         });
       } else {

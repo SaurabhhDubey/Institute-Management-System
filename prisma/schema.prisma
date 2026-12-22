@@ -34,10 +34,12 @@ model User {
 }
 
 model Student {
-  id         String @id @default(cuid())
-  userId     String @unique
-  rollNumber String @unique
+  id         String         @id @default(cuid())
+  userId     String         @unique
+  rollNumber String         @unique
   class      String
+  status     ApprovalStatus @default(PENDING)
+  approvedAt DateTime?
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }

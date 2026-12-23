@@ -14,6 +14,7 @@ import {
   ClipboardList,
   Megaphone,
   Wallet,
+  Bot,
 } from "lucide-react";
 
 import LogoutButton from "@/components/LogoutButton";
@@ -45,6 +46,7 @@ const menus = {
 
     { name: "Notices", href: "/student/notices", icon: Megaphone,},
     { name: "My Fees", href: "/student/fees", icon: Wallet,},
+    { name: "AI Assistant", href: "/student/chatbot", icon: Bot,},
   ],
 };
 

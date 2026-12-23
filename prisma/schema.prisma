@@ -26,6 +26,7 @@ model User {
   lastName  String
   phone     String?
   role      Role
+  notices   Notice[]
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -42,6 +43,7 @@ model Student {
   approvedAt    DateTime?
   attendance    Attendance[]
   results       Result[]
+  fees          Fee[]
   classId       String?
   assignedClass Class?         @relation(fields: [classId], references: [id], onDelete: SetNull)
 
@@ -143,4 +145,42 @@ model Result {
   student Student @relation(fields: [studentId], references: [id], onDelete: Restrict)
 
   @@unique([examId, studentId])
+}
+
+enum NoticeAudience {
+  ALL
+  TEACHER
+  STUDENT
+}
+
+enum FeeStatus {
+  UNPAID
+  PAID
+}
+
+model Notice {
+  id        String         @id @default(cuid())
+  title     String
+  content   String
+  audience  NoticeAudience @default(ALL)
+  authorId  String
+  createdAt DateTime       @default(now())
+
+  author User @relation(fields: [authorId], references: [id], onDelete: Restrict)
+}
+
+model Fee {
+  id        String    @id @default(cuid())
+  studentId String
+  title     String
+  amount    Int
+  dueDate   DateTime  @db.Date
+  status    FeeStatus @default(UNPAID)
+  paidAt    DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  student Student @relation(fields: [studentId], references: [id], onDelete: Restrict)
+
+  @@index([studentId, status])
 }

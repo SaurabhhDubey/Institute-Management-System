@@ -12,6 +12,8 @@ import {
   Users,
   School,
   ClipboardList,
+  Megaphone,
+  Wallet,
 } from "lucide-react";
 
 import LogoutButton from "@/components/LogoutButton";
@@ -25,11 +27,14 @@ const menus = {
     { name: "Subjects", href: "/admin/subjects", icon: BookOpen },
     { name: "Enrollments", href: "/admin/enrollments", icon: ClipboardList },
     { name: "Examinations", href: "/admin/examinations", icon: Award },
+    { name: "Notices", href: "/admin/notices", icon: Megaphone,},
+    { name: "Fees", href: "/admin/fees", icon: Wallet,},
   ],
 
   TEACHER: [
     { name: "Dashboard", href: "/teacher/dashboard", icon: LayoutDashboard },
     { name: "My Subjects", href: "/teacher/subjects", icon: BookOpen },
+    { name: "Notices", href: "/teacher/notices", icon: Megaphone,},
   ],
 
   STUDENT: [
@@ -37,6 +42,9 @@ const menus = {
     { name: "My Subjects", href: "/student/subjects", icon: BookOpen },
     { name: "Attendance", href: "/student/attendance", icon: ClipboardCheck },
     { name: "Results", href: "/student/results", icon: Award },
+
+    { name: "Notices", href: "/student/notices", icon: Megaphone,},
+    { name: "My Fees", href: "/student/fees", icon: Wallet,},
   ],
 };
 

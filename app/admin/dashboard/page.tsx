@@ -1,8 +1,6 @@
-
 import { requireRole } from "@/lib/auth";
 import { getAdminDashboardStats } from "@/lib/services/admin.service";
 import Link from "next/link";
-import LogoutButton from "@/components/LogoutButton";
 import StatsCard from "@/components/admin/StatsCard";
 
 import {
@@ -19,27 +17,22 @@ export default async function AdminDashboard() {
   const stats = await getAdminDashboardStats();
 
   return (
-    <div className="min-h-screen bg-gray-50 p-8">
+    <div className="min-h-screen bg-gray-50 p-4 sm:p-6 lg:p-8">
 
       {/* Header */}
-      <div className="flex items-center justify-between mb-8">
+      <div className="mb-6 md:mb-8">
+        <h1 className="break-words text-2xl font-bold text-gray-900 md:text-3xl">
+          Welcome, {user.firstName}!
+        </h1>
 
-        <div>
-          <h1 className="text-3xl font-bold text-gray-900">
-            Welcome, {user.firstName}!
-          </h1>
-
-          <p className="mt-2 text-gray-500">
-            St Marrys - Admin Panel
-          </p>
-        </div>
-
-        
-
+        <p className="mt-2 text-sm text-gray-500 md:text-base">
+          St Marrys - Admin Panel
+        </p>
       </div>
 
       {/* Statistics Cards */}
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 lg:gap-6">
+
         <StatsCard
           title="Total Users"
           value={stats.totalUsers}
@@ -67,47 +60,48 @@ export default async function AdminDashboard() {
           icon={ShieldCheck}
           color="bg-orange-100 text-orange-600"
         />
+
         <StatsCard
-  title="Pending Teachers"
-  value={stats.pendingTeachers}
-  icon={Clock}
-  color="bg-yellow-100 text-yellow-600"
-/>
-<StatsCard
-  title="Pending Students"
-  value={stats.pendingStudents}
-  icon={Clock}
-  color="text-orange-600"
-/>
+          title="Pending Teachers"
+          value={stats.pendingTeachers}
+          icon={Clock}
+          color="bg-yellow-100 text-yellow-600"
+        />
+
+        <StatsCard
+          title="Pending Students"
+          value={stats.pendingStudents}
+          icon={Clock}
+          color="text-orange-600"
+        />
 
       </div>
 
-    
-<div className="mt-8 flex flex-wrap gap-4">
+      {/* Management Buttons */}
+      <div className="mt-6 flex flex-wrap gap-3 md:mt-8 md:gap-4">
 
-  <Link
-    href="/admin/teachers"
-    className="rounded-lg bg-blue-600 px-5 py-3
-    font-medium text-white hover:bg-blue-700"
-  >
-    Manage Teachers
-  </Link>
+        <Link
+          href="/admin/teachers"
+          className="w-full rounded-lg bg-blue-600 px-5 py-3
+          text-center font-medium text-white hover:bg-blue-700 sm:w-auto"
+        >
+          Manage Teachers
+        </Link>
 
-  <Link
-    href="/admin/students"
-    className="rounded-lg bg-indigo-600 px-5 py-3
-    font-medium text-white hover:bg-indigo-700"
-  >
-    Manage Students
-  </Link>
+        <Link
+          href="/admin/students"
+          className="w-full rounded-lg bg-indigo-600 px-5 py-3
+          text-center font-medium text-white hover:bg-indigo-700 sm:w-auto"
+        >
+          Manage Students
+        </Link>
 
-</div>
-
+      </div>
 
       {/* Admin Information */}
-      <div className="mt-8 rounded-xl border bg-white p-6 text-gray-500">
+      <div className="mt-6 break-words rounded-xl border bg-white p-4 text-gray-500 md:mt-8 md:p-6">
 
-        <h2 className="mb-4 text-xl font-semibold text-gray-500">
+        <h2 className="mb-4 text-lg font-semibold text-gray-500 md:text-xl">
           Administrator Information
         </h2>
 

@@ -1,9 +1,9 @@
-
 "use client";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Check, X, Loader2 } from "lucide-react";
+import { toast } from "sonner";
 
 type ApprovalStatus = "PENDING" | "APPROVED" | "REJECTED";
 
@@ -24,7 +24,6 @@ export default function TeacherActions({
   >(null);
 
   const [error, setError] = useState("");
-
   const [processed, setProcessed] = useState(false);
 
   async function handleStatusUpdate(
@@ -59,14 +58,26 @@ export default function TeacherActions({
         }
       );
 
-      const data = await response.json();
+      const data = await response.json().catch(() => null);
 
-      if (!response.ok || !data.success) {
+      // Error notification
+      if (!response.ok || !data?.success) {
 
-        setError(data.message || "Failed to update status.");
+        const message =
+          data?.message || "Failed to update status.";
+
+        setError(message);
+        toast.error(message);
 
         return;
       }
+
+      // Success notification
+      toast.success(
+        newStatus === "APPROVED"
+          ? "Teacher approved successfully!"
+          : "Teacher rejected successfully!"
+      );
 
       setProcessed(true);
 
@@ -76,7 +87,10 @@ export default function TeacherActions({
 
       console.error("Teacher status update error:", error);
 
-      setError("Something went wrong. Please try again.");
+      const message = "Something went wrong. Please try again.";
+
+      setError(message);
+      toast.error(message);
 
     } finally {
 

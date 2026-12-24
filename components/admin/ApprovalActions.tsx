@@ -1,9 +1,9 @@
-
 "use client";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Check, X, Loader2 } from "lucide-react";
+import { toast } from "sonner";
 
 type ApprovalStatus = "PENDING" | "APPROVED" | "REJECTED";
 
@@ -39,6 +39,9 @@ export default function ApprovalActions({
     const person =
       type === "teachers" ? "teacher" : "student";
 
+    const personLabel =
+      type === "teachers" ? "Teacher" : "Student";
+
     if (!window.confirm(
       `Are you sure you want to ${action} this ${person}?`
     )) {
@@ -62,19 +65,34 @@ export default function ApprovalActions({
         }
       );
 
-      const data = await response.json();
+      const data = await response.json().catch(() => null);
 
-      if (!response.ok || !data.success) {
-        setError(data.message || "Update failed.");
+      // Error notification
+      if (!response.ok || !data?.success) {
+
+        const message = data?.message || "Update failed.";
+
+        setError(message);
+        toast.error(message);
+
         return;
       }
+
+      // Success notification
+      toast.success(
+        newStatus === "APPROVED"
+          ? `${personLabel} approved successfully!`
+          : `${personLabel} rejected successfully!`
+      );
 
       setProcessed(true);
       router.refresh();
 
     } catch (error) {
       console.error(error);
+
       setError("Something went wrong.");
+      toast.error("Something went wrong.");
 
     } finally {
       setLoading(null);
@@ -107,6 +125,7 @@ export default function ApprovalActions({
           ) : (
             <Check size={16} />
           )}
+
           Approve
         </button>
 
@@ -123,6 +142,7 @@ export default function ApprovalActions({
           ) : (
             <X size={16} />
           )}
+
           Reject
         </button>
 

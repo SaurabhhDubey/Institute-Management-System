@@ -1,6 +1,4 @@
-
 import { requireRole } from "@/lib/auth";
-import LogoutButton from "@/components/LogoutButton";
 
 import {
   User,
@@ -51,33 +49,31 @@ export default async function TeacherDashboard() {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50 p-8">
+    <div className="min-h-screen bg-gray-50 p-4 sm:p-6 lg:p-8">
 
       {/* Header */}
-      <div className="mb-8 flex items-center justify-between">
 
-        <div>
-          <h1 className="text-3xl font-bold text-gray-900">
-            Welcome, {user.firstName}!
-          </h1>
+      <div className="mb-6 md:mb-8">
 
-          <p className="mt-2 text-gray-500">
-            Institute Management System - Teacher Panel
-          </p>
-        </div>
+        <h1 className="break-words text-2xl font-bold text-gray-900 md:text-3xl">
+          Welcome, {user.firstName}!
+        </h1>
 
-        
+        <p className="mt-2 text-sm text-gray-500 md:text-base">
+          Institute Management System - Teacher Panel
+        </p>
 
       </div>
 
       {/* Approval Status */}
-      <div className="mb-8 flex items-center gap-3
+
+      <div className="mb-6 flex items-center gap-3
         rounded-xl border border-green-200
-        bg-green-50 p-4 text-green-700">
+        bg-green-50 p-4 text-green-700 md:mb-8">
 
-        <ShieldCheck size={24} />
+        <ShieldCheck size={24} className="shrink-0" />
 
-        <div>
+        <div className="min-w-0">
           <p className="font-semibold">
             Account Approved
           </p>
@@ -91,38 +87,42 @@ export default async function TeacherDashboard() {
       </div>
 
       {/* Profile Information */}
-      <div className="rounded-xl border bg-white p-6">
 
-        <h2 className="mb-6 text-xl font-semibold text-gray-900">
+      <div className="rounded-xl border bg-white p-4 md:p-6">
+
+        <h2 className="mb-4 text-lg font-semibold text-gray-900 md:mb-6 md:text-xl">
           Teacher Profile
         </h2>
 
         <div className="grid grid-cols-1 gap-4
-          sm:grid-cols-2 lg:grid-cols-3">
+          sm:grid-cols-2 md:grid-cols-1
+          lg:grid-cols-2 xl:grid-cols-3">
 
           {profileDetails.map((item) => (
 
             <div
               key={item.label}
-              className="flex items-center gap-4
-              rounded-lg border p-4"
+              className="flex min-w-0 items-center gap-3
+              rounded-lg border p-3 sm:gap-4 sm:p-4"
             >
 
-              <div className="rounded-lg
+              <div className="shrink-0 rounded-lg
                 bg-blue-100 p-3 text-blue-600">
 
                 <item.icon size={22} />
 
               </div>
 
-              <div>
+              <div className="min-w-0">
+
                 <p className="text-sm text-gray-500">
                   {item.label}
                 </p>
 
-                <p className="break-all font-medium text-gray-900">
+                <p className="break-words font-medium text-gray-900">
                   {item.value}
                 </p>
+
               </div>
 
             </div>

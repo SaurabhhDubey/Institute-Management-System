@@ -1,22 +1,25 @@
-
 import { requireRole } from "@/lib/auth";
-import TeacherSidebar from "@/components/teacher/TeacherSidebar";
 import DashboardSidebar from "@/components/shared/DashboardSidebar";
 
-export default async function TeacherLayout({
+export default async function AdminLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  await requireRole("TEACHER");
+  const user = await requireRole("TEACHER");
 
   return (
-    <div className="flex min-h-screen bg-gray-50">
-    
-     <DashboardSidebar role="TEACHER" />
+    <div className="flex min-h-screen flex-col bg-gray-50 md:flex-row">
+
+      <DashboardSidebar
+        role="TEACHER"
+        userName={`${user.firstName} ${user.lastName}`}
+      />
+
       <main className="min-w-0 flex-1">
         {children}
       </main>
+
     </div>
   );
 }

@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
@@ -40,61 +39,70 @@ export default async function StudentsPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50 p-8">
+    <div className="min-h-screen bg-gray-50 p-4 sm:p-6 lg:p-8">
 
       <Link
         href="/admin/dashboard"
-        className="mb-6 inline-flex items-center gap-2 text-blue-600"
+        className="mb-4 inline-flex items-center gap-2 text-sm text-blue-600 md:mb-6 md:text-base"
       >
-        <ArrowLeft size={18} />
+        <ArrowLeft size={18} className="shrink-0" />
         Back to Dashboard
       </Link>
 
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-900">
+      <div className="mb-6 md:mb-8">
+
+        <h1 className="text-2xl font-bold text-gray-900 md:text-3xl">
           Student Management
         </h1>
 
-        <p className="mt-2 text-gray-500">
+        <p className="mt-2 text-sm text-gray-500 md:text-base">
           Manage students and verify enrollment.
         </p>
+
       </div>
 
       {/* Statistics */}
-      <div className="mb-8 grid grid-cols-1 gap-4
-        sm:grid-cols-2 lg:grid-cols-4">
+
+      <div className="mb-6 grid grid-cols-1 gap-4
+        sm:grid-cols-2 md:grid-cols-1
+        lg:grid-cols-2 2xl:grid-cols-4 md:mb-8">
 
         {stats.map((item) => (
           <div
             key={item.label}
-            className="rounded-xl border bg-white p-6"
+            className="rounded-xl border bg-white p-4 md:p-6"
           >
-            <p className="text-gray-500">
+
+            <p className="text-sm text-gray-500 md:text-base">
               {item.label}
             </p>
 
-            <h2 className={`mt-2 text-3xl font-bold ${item.color}`}>
+            <h2 className={`mt-2 text-2xl font-bold md:text-3xl ${item.color}`}>
               {item.value}
             </h2>
+
           </div>
         ))}
 
       </div>
 
       {/* Student Table */}
-      <div className="overflow-x-auto rounded-xl border bg-white">
 
-        <table className="w-full text-left text-sm text-gray-700">
+      <div className="w-full min-w-0 overflow-x-auto rounded-xl border bg-white">
+
+        <table className="w-full min-w-[850px] text-left text-sm text-gray-700">
 
           <thead className="border-b bg-gray-100">
-            <tr>
-              <th className="p-4">Name</th>
-              <th className="p-4">Email</th>
-              <th className="p-4">Roll Number</th>
-              <th className="p-4">Class</th>
-              <th className="p-4">Status</th>
-              <th className="p-4">Actions</th>
+
+            <tr className="whitespace-nowrap">
+              <th className="p-3 md:p-4">Name</th>
+              <th className="p-3 md:p-4">Email</th>
+              <th className="p-3 md:p-4">Roll Number</th>
+              <th className="p-3 md:p-4">Class</th>
+              <th className="p-3 md:p-4">Status</th>
+              <th className="p-3 md:p-4">Actions</th>
             </tr>
+
           </thead>
 
           <tbody>
@@ -104,7 +112,7 @@ export default async function StudentsPage() {
               <tr>
                 <td
                   colSpan={6}
-                  className="p-8 text-center text-gray-500"
+                  className="p-6 text-center text-gray-500 md:p-8"
                 >
                   No students registered yet.
                 </td>
@@ -119,28 +127,28 @@ export default async function StudentsPage() {
                   className="border-b hover:bg-gray-50"
                 >
 
-                  <td className="p-4 font-medium">
+                  <td className="p-3 font-medium md:p-4">
                     {student.user.firstName}{" "}
                     {student.user.lastName}
                   </td>
 
-                  <td className="p-4">
+                  <td className="p-3 break-words md:p-4">
                     {student.user.email}
                   </td>
 
-                  <td className="p-4">
+                  <td className="whitespace-nowrap p-3 md:p-4">
                     {student.rollNumber}
                   </td>
 
-                  <td className="p-4">
+                  <td className="p-3 md:p-4">
                     {student.class}
                   </td>
 
-                  <td className="p-4">
+                  <td className="whitespace-nowrap p-3 md:p-4">
                     <TeacherStatus status={student.status} />
                   </td>
 
-                  <td className="p-4">
+                  <td className="whitespace-nowrap p-3 md:p-4">
                     <ApprovalActions
                       id={student.id}
                       status={student.status}

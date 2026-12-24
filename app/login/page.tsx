@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Eye, EyeOff, ArrowRight, GraduationCap } from "lucide-react";
 import { toast } from "sonner";
+import Link from "next/link";
 
 type Role = "admin" | "teacher" | "student";
 
@@ -269,34 +270,45 @@ export default function LoginPage() {
 
         </form>
 
-        {/* Divider */}
-        <div className="flex items-center gap-3 my-6">
+   {/* Divider */}
+<div className="flex items-center gap-3 my-6">
 
-          <span className="flex-1 h-px bg-gray-200" />
+  <span className="flex-1 h-px bg-gray-200" />
 
-          <span className="text-xs text-gray-400">
-            new to EduCore?
-          </span>
+  <span className="text-xs text-gray-400">
+    New to St Marrys?
+  </span>
 
-          <span className="flex-1 h-px bg-gray-200" />
+  <span className="flex-1 h-px bg-gray-200" />
 
-        </div>
+</div>
 
-        {/* Contact */}
-        <p className="text-center text-sm text-gray-500">
+{/* Sign Up Button */}
+<Link
+  href="/registration"
+  className="flex items-center justify-center gap-2 w-full py-3
+  rounded-xl border border-violet-600 text-violet-600
+  text-sm font-semibold hover:bg-violet-50 transition-all"
+>
+  Sign up
+  <ArrowRight size={15} />
+</Link>
 
-          Contact your{" "}
+{/* Contact */}
+<p className="mt-5 text-center text-sm text-gray-500">
 
-          <a
-            href="mailto:admin@institute.edu"
-            className="text-violet-600 font-medium hover:underline"
-          >
-            institute administrator
-          </a>{" "}
+  Contact your{" "}
 
-          to get access.
+  <a
+    href="mailto:admin@institute.edu"
+    className="text-violet-600 font-medium hover:underline"
+  >
+    institute administrator
+  </a>{" "}
 
-        </p>
+  for assistance.
+
+</p>
 
       </div>
 

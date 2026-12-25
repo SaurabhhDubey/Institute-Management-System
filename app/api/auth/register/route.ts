@@ -199,16 +199,16 @@ if (existingUser) {
     });
 
     // 6. Return success
-    return NextResponse.json(
-      {
-        success: true,
-        message: authData.session
-          ? "Registration successful. You can now log in."
-          : "Registration successful. Please check your email for confirmation.",
-        requiresEmailConfirmation: !authData.session,
-      },
-      { status: 201 }
-    );
+   // 6. Return success
+return NextResponse.json(
+  {
+    success: true,
+    message: "Registration successful. Please wait for admin approval before logging in.",
+    requiresEmailConfirmation: false,
+    requiresAdminApproval: true,
+  },
+  { status: 201 }
+);
   } catch (error) {
     console.error("Registration error:", error);
     return NextResponse.json(
